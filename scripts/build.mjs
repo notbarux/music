@@ -7,6 +7,7 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const packagePath = resolve(projectRoot, 'package.json')
 
 const packageJson = JSON.parse(await readFile(packagePath, 'utf8'))
+const currentVersion = packageJson.version
 const versionParts = packageJson.version.match(/^(\d+)\.(\d+)\.(\d+)$/)
 
 if (!versionParts) {
