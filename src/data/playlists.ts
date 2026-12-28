@@ -27,7 +27,7 @@ export const playlists: Playlist[] = [
     'New playlist',
     'https://open.spotify.com/playlist/1NwnXyHqmrODXFaGgpwrPZ?si=aaaa6b647abd4826',
     'https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f28a5d18caed39f003c5712f',
-    ['#d76740', '#412534'],
+    ['#A65E3C', '#423228'],
     2026,
     null,
     4,
