@@ -68,4 +68,4 @@ if (commit.status !== 0) {
   throw new Error('Build succeeded, but the commit failed. Check the staged changes and Git identity.')
 }
 
-console.log(`\\nCreated: ${commitTitle}`)
+console.log(`Created: ${commitTitle}`)
