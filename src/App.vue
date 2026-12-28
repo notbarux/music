@@ -95,7 +95,7 @@ const dragCarousel = (event: PointerEvent) => {
   carouselElement.value.scrollLeft = dragStartScrollLeft - dragDistance
 }
 
-const stopDragging = (event: PointerEvent) => {
+const stopDragging = () => {
   if (!isDragging.value) return
   isDragging.value = false
 }
