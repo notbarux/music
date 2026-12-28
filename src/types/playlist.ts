@@ -7,5 +7,4 @@ export interface Playlist {
   spotifyUrl: string
   embedUrl: string
   imageUrl: string
-  colors: [string, string]
 }
