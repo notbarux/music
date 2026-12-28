@@ -15,7 +15,6 @@ const createPlaylist = (
   month,
   timelineOrder,
   spotifyUrl,
-  embedUrl: `https://open.spotify.com/embed/playlist/${id}?utm_source=generator`,
   imageUrl,
 })
 
