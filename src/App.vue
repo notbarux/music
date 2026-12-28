@@ -85,7 +85,6 @@ const startDragging = (event: PointerEvent) => {
   dragStartX = event.clientX
   dragStartScrollLeft = carousel.scrollLeft
   dragDistance = 0
-  carousel.setPointerCapture(event.pointerId)
 }
 
 const dragCarousel = (event: PointerEvent) => {
@@ -98,7 +97,6 @@ const dragCarousel = (event: PointerEvent) => {
 const stopDragging = (event: PointerEvent) => {
   if (!isDragging.value) return
   isDragging.value = false
-  carouselElement.value?.releasePointerCapture(event.pointerId)
 }
 
 const preventLinkAfterDrag = (event: MouseEvent) => {
@@ -121,6 +119,8 @@ onMounted(() => {
     passive: false,
     capture: true,
   })
+  window.addEventListener('pointerup', stopDragging)
+  window.addEventListener('pointercancel', stopDragging)
 })
 
 onBeforeUnmount(() => {
@@ -128,6 +128,8 @@ onBeforeUnmount(() => {
   carouselElement.value?.removeEventListener('wheel', scrollCarouselWithWheel, {
     capture: true,
   })
+  window.removeEventListener('pointerup', stopDragging)
+  window.removeEventListener('pointercancel', stopDragging)
 })
 
 </script>
@@ -135,9 +137,14 @@ onBeforeUnmount(() => {
 <template>
   <div class="site">
     <header class="nav container">
-      <BrandMark />
+      <div class="brand" role="img" aria-label="Barux">
+        <span class="brand__bars" aria-hidden="true">
+          <i v-for="bar in 4" :key="bar" />
+        </span>
+        <span>BARUX</span>
+      </div>
       <nav aria-label="Primary navigation">
-        <a href="#playlists">Playlists</a>
+        <span>Playlists</span>
       </nav>
     </header>
 
