@@ -51,6 +51,15 @@ if (process.env.CI === 'true') {
   process.exit(0)
 }
 
+const currentBranch = execFileSync('git', ['branch', '--show-current'], {
+  cwd: projectRoot,
+  encoding: 'utf8',
+}).trim()
+
+if (currentBranch !== 'main') {
+  throw new Error(`Version commits are allowed only on main (current branch: "${currentBranch || 'detached HEAD'}").`)
+}
+
 const commit = spawnSync(
   'git',
   ['commit', '--only', '-m', commitTitle, '--', 'package.json'],
