@@ -14,7 +14,10 @@ const git = (args, options = {}) =>
   })
 
 // The release build and its commit are intentionally restricted to main.
-const currentBranch = git(['branch', '--show-current'], { encoding: 'utf8' }).trim()
+const currentBranch = execFileSync('git', ['branch', '--show-current'], {
+  cwd: projectRoot,
+  encoding: 'utf8',
+}).trim()
 if (currentBranch !== 'main') {
   throw new Error(`npm run build must be run on main (current branch: "${currentBranch || 'detached HEAD'}").`)
 }
