@@ -5,6 +5,5 @@ export interface Playlist {
   month: number | null
   timelineOrder?: number
   spotifyUrl: string
-  embedUrl: string
   imageUrl: string
 }
