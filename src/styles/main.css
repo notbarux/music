@@ -321,9 +321,7 @@ em {
   display: block;
   overflow: hidden;
   aspect-ratio: 1;
-  background:
-    linear-gradient(145deg, transparent, rgba(0, 0, 0, 0.65)),
-    linear-gradient(135deg, var(--color-start), var(--color-end));
+  background: #171717;
 }
 
 .playlist-card__cover,
