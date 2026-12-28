@@ -4,6 +4,7 @@ import ArrowIcon from './components/ArrowIcon.vue'
 import BrandMark from './components/BrandMark.vue'
 import PlaylistCard from './components/PlaylistCard.vue'
 import { playlists } from './data/playlists'
+import packageJson from '../package.json'
 
 const isExpanded = ref(false)
 const carouselElement = ref<HTMLElement | null>(null)
@@ -145,16 +146,13 @@ onBeforeUnmount(() => {
       </div>
       <nav aria-label="Primary navigation">
         <span>Playlists</span>
+        <span class="nav__version">v{{ packageJson.version }}</span>
       </nav>
     </header>
 
     <main>
       <section id="playlists" class="playlists container">
         <div class="section-heading">
-          <div>
-            <span class="section-heading__index">01</span>
-            <p>Selected playlists</p>
-          </div>
           <div class="section-heading__main">
             <h2>My time<br /><em>capsules.</em></h2>
             <div class="collection-actions">
