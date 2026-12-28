@@ -36,10 +36,6 @@ const formatDate = (playlist: Playlist) => {
       target="_blank"
       rel="noopener noreferrer"
       :aria-label="`Listen to ${playlist.title} on Spotify`"
-      :style="{
-        '--color-start': playlist.colors[0],
-        '--color-end': playlist.colors[1],
-      }"
     >
       <img
         class="playlist-card__cover"
