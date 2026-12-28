@@ -6,12 +6,25 @@ import { fileURLToPath } from 'node:url'
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const packagePath = resolve(projectRoot, 'package.json')
 
+const git = (args, options = {}) =>
+  execFileSync('git', args, {
+    cwd: projectRoot,
+    stdio: 'inherit',
+    ...options,
+  })
+
+// The release build and its commit are intentionally restricted to main.
+const currentBranch = git(['branch', '--show-current'], { encoding: 'utf8' }).trim()
+if (currentBranch !== 'main') {
+  throw new Error(`npm run build must be run on main (current branch: "${currentBranch || 'detached HEAD'}").`)
+}
+
 const packageJson = JSON.parse(await readFile(packagePath, 'utf8'))
 const currentVersion = packageJson.version
-const versionParts = packageJson.version.match(/^(\d+)\.(\d+)\.(\d+)$/)
+const versionParts = currentVersion.match(/^(\d+)\.(\d+)\.(\d+)$/)
 
 if (!versionParts) {
-  throw new Error(`Invalid package version "${packageJson.version}". Expected x.y.z.`)
+  throw new Error(`Invalid package version "${currentVersion}". Expected x.y.z.`)
 }
 
 const [major, minor, patch] = versionParts.slice(1).map(Number)
@@ -33,40 +46,23 @@ if (build.status !== 0) {
   process.exit(build.status ?? 1)
 }
 
+// Discard any staged, unstaged or build-generated change to this file.
+git(['restore', '--source=HEAD', '--staged', '--worktree', '--', 'docs/CNAME'])
+
+// Stage every other change (including generated build output), but never docs/CNAME.
+git(['add', '--all', '--', '.', ':(exclude)docs/CNAME'])
+
 const commitTitle = `feat: new version ${nextVersion}`
-console.log(`\nCommit title: ${commitTitle}`)
+console.log(`\nCreating commit: ${commitTitle}\n`)
 
-try {
-  execFileSync('git', ['rev-parse', '--is-inside-work-tree'], {
-    cwd: projectRoot,
-    stdio: 'ignore',
-  })
-} catch {
-  console.warn('Git repository not detected; version was updated but no commit was created.')
-  process.exit(0)
-}
-
-if (process.env.CI === 'true') {
-  console.log('CI environment detected; automatic local commit skipped.')
-  process.exit(0)
-}
-
-const currentBranch = execFileSync('git', ['branch', '--show-current'], {
+const commit = spawnSync('git', ['commit', '-m', commitTitle], {
   cwd: projectRoot,
-  encoding: 'utf8',
-}).trim()
-
-if (currentBranch !== 'main') {
-  throw new Error(`Version commits are allowed only on main (current branch: "${currentBranch || 'detached HEAD'}").`)
-}
-
-const commit = spawnSync(
-  'git',
-  ['commit', '--only', '-m', commitTitle, '--', 'package.json'],
-  { cwd: projectRoot, stdio: 'inherit' },
-)
+  stdio: 'inherit',
+})
 
 if (commit.error) throw commit.error
 if (commit.status !== 0) {
-  throw new Error('Build succeeded, but the version commit failed. Check your Git identity and repository state.')
+  throw new Error('Build succeeded, but the commit failed. Check the staged changes and Git identity.')
 }
+
+console.log(`\\nCreated: ${commitTitle}`)
