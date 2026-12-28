@@ -23,6 +23,16 @@ const createPlaylist = (
 
 export const playlists: Playlist[] = [
   createPlaylist(
+    '1NwnXyHqmrODXFaGgpwrPZ',
+    'New playlist',
+    'https://open.spotify.com/playlist/1NwnXyHqmrODXFaGgpwrPZ?si=aaaa6b647abd4826',
+    'https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f28a5d18caed39f003c5712f',
+    ['#d76740', '#412534'],
+    2026,
+    null,
+    4,
+  ),
+  createPlaylist(
     '11UGU6jfFn6y3aSJBZ2mIE',
     '2k26 Vibes (pt.1)',
     'https://open.spotify.com/playlist/11UGU6jfFn6y3aSJBZ2mIE?si=00c2437fad004435',
