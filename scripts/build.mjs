@@ -19,7 +19,7 @@ const nextVersion = `${major}.${minor}.${patch + 1}`
 packageJson.version = nextVersion
 
 await writeFile(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8')
-console.log(`\nVersion: ${packageJson.version} -> ${nextVersion}\n`)
+console.log(`\nVersion: ${currentVersion} -> ${nextVersion}\n`)
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const build = spawnSync(npmCommand, ['run', 'build:app'], {
