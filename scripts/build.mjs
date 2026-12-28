@@ -7,7 +7,7 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const packagePath = resolve(projectRoot, 'package.json')
 
 const packageJson = JSON.parse(await readFile(packagePath, 'utf8'))
-const versionParts = packageJson.version.match(/^(\\d+)\\.(\\d+)\\.(\\d+)$/)
+const versionParts = packageJson.version.match(/^(\d+)\.(\d+)\.(\d+)$/)
 
 if (!versionParts) {
   throw new Error(`Invalid package version "${packageJson.version}". Expected x.y.z.`)
@@ -17,8 +17,8 @@ const [major, minor, patch] = versionParts.slice(1).map(Number)
 const nextVersion = `${major}.${minor}.${patch + 1}`
 packageJson.version = nextVersion
 
-await writeFile(packagePath, `${JSON.stringify(packageJson, null, 2)}\\n`, 'utf8')
-console.log(`\\nVersion: ${packageJson.version} -> ${nextVersion}\\n`)
+await writeFile(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8')
+console.log(`\nVersion: ${packageJson.version} -> ${nextVersion}\n`)
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const build = spawnSync(npmCommand, ['run', 'build:app'], {
@@ -33,7 +33,7 @@ if (build.status !== 0) {
 }
 
 const commitTitle = `feat: new version ${nextVersion}`
-console.log(`\\nCommit title: ${commitTitle}`)
+console.log(`\nCommit title: ${commitTitle}`)
 
 try {
   execFileSync('git', ['rev-parse', '--is-inside-work-tree'], {
